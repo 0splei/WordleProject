@@ -10,6 +10,8 @@ async function init() {
     const res = await fetch('https://words.dev-apis.com/word-of-the-day');
     const resObj = await res.json();
     const word = resObj.word.toUpperCase();
+    const wordParts = word.split('');
+    setLoading(false);
 
     console.log(word);
 
@@ -36,6 +38,37 @@ async function init() {
         if (currentGuess.length !== ANSWER_LENGTH) return;
 
         // TODO validation, marking, and win or lose
+
+        const guessParts = currentGuess.split('');
+        const wordMap = makeMap(wordParts);
+
+        for (let i = 0; i < ANSWER_LENGTH; i++) {
+
+            if (guessParts[i] === wordParts[i]) {
+            
+                letters[(ANSWER_LENGTH * currentRow) + i].classList.add('correct');
+                wordMap[guessParts[i]]--;
+            
+            }
+
+        }
+
+        for (let i = 0; i < ANSWER_LENGTH; i++) {
+
+            if (guessParts[i] === wordParts[i]) continue;
+
+            if (wordMap[guessParts[i]] > 0) {
+
+                letters[(ANSWER_LENGTH * currentRow) + i].classList.add('close');
+                wordMap[guessParts[i]]--;
+
+            } else {
+
+                letters[(ANSWER_LENGTH * currentRow) + i].classList.add('wrong');
+
+            }
+
+        }
 
         currentRow++;
         currentGuess = '';
@@ -71,10 +104,27 @@ async function init() {
 
 }
 
-function setLoading(isLoading) {
+function setLoading (isLoading) {
 
     loadingDiv.classList.toggle('hidden', !isLoading);
 
+}
+
+function makeMap (array) {
+
+    const obj = {};
+
+    for (let i = 0; i < array.length; i++) {
+
+        const letter = array[i];
+        
+        if (obj[letter]) obj[letter]++;
+        else obj[letter] = 1;
+
+    }
+
+    return obj;
+    
 }
 
 function isLetter (letter) {
