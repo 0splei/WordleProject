@@ -40,7 +40,24 @@ async function init() {
         
         if (currentGuess.length !== ANSWER_LENGTH) return;
 
-        // TODO validation, marking, and win or lose
+        isLoading = setLoading(true);
+
+        const res = await fetch("https://words.dev-apis.com/validate-word", {
+
+            method: "POST",
+            body: JSON.stringify({ word: currentGuess })
+
+        });
+
+        const resObj = await res.json(), validWord = resObj.validWord;
+        isLoading = setLoading(false);
+
+        if (!validWord) {
+
+            markInvalidWord();
+            return;
+
+        }
 
         const guessParts = currentGuess.split('');
         const wordMap = makeMap(wordParts);
@@ -123,13 +140,29 @@ async function init() {
 
     });
 
+    function markInvalidWord () {
+    
+        for (let i = 0; i < ANSWER_LENGTH; i++) {
+    
+            letters[(ANSWER_LENGTH * currentRow) + i].classList.add('invalid');
+    
+            setTimeout(function () {
+                letters[(ANSWER_LENGTH * currentRow) + i].classList.remove('invalid');
+            }, 1000);
+            
+        }
+        
+    }
+
 }
 
 function setLoading (isLoading) {
 
     loadingDiv.classList.toggle('hidden', !isLoading);
+    return isLoading;
 
 }
+
 
 function makeMap (array) {
 
