@@ -1,17 +1,20 @@
 const letters = document.querySelectorAll('.scoreboard-letter');
 const loadingDiv = document.querySelector('.info-bar');
 const ANSWER_LENGTH = 5;
+const ROUNDS = 6;
+let done = false;
 
 async function init() {
 
     let currentGuess = '';
     let currentRow = 0;
+    let isLoading = false;
+    setLoading(false);
 
     const res = await fetch('https://words.dev-apis.com/word-of-the-day');
     const resObj = await res.json();
     const word = resObj.word.toUpperCase();
     const wordParts = word.split('');
-    setLoading(false);
 
     console.log(word);
 
@@ -70,8 +73,24 @@ async function init() {
 
         }
 
+        if (currentGuess === word) {
+
+            alert('You won!');
+            done = true;
+            return;
+
+        }
+
         currentRow++;
         currentGuess = '';
+
+        if (currentRow === ROUNDS) {
+
+            alert(`You lost :(, the word was ${word}`);
+            done = true;
+            return;
+
+        }
 
     }
 
@@ -83,6 +102,8 @@ async function init() {
     }
 
     document.addEventListener('keydown', function handleKeyPress (event) {
+
+        if (done || isLoading) return;
         
         const action = event.key;
 
