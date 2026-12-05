@@ -23,3 +23,5 @@ Open `index.html` in your browser from the project folder. There's no build step
 - [index.html](index.html) defines the game board.
 - [style.css](style.css) styles the tiles and animations.
 - [wordle-project.js](wordle-project.js) handles keyboard input, word validation, and guess scoring.
+
+## This is the Final Project at the "Complete Intro to Web Development, v3" Course: https://master.dev/courses/web-development-v3/
