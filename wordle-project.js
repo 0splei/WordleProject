@@ -6,10 +6,8 @@ let done = false;
 
 async function init() {
 
-    let currentGuess = '';
-    let currentRow = 0;
-    let isLoading = false;
-    setLoading(false);
+    let currentGuess = '', currentRow = 0;
+    let isLoading = setLoading(false);
 
     const res = await fetch('https://words.dev-apis.com/word-of-the-day');
     const resObj = await res.json();
@@ -22,12 +20,10 @@ async function init() {
         
         if (currentGuess.length < ANSWER_LENGTH) {
             
-            // Add letters to the end
             currentGuess += letter;
         
         } else {
 
-            // Replace the last letter
             currentGuess = currentGuess.substring(0, currentGuess.length - 1) + letter;
 
         }
@@ -93,6 +89,7 @@ async function init() {
         if (currentGuess === word) {
 
             alert('You won!');
+            document.querySelector('.brand').classList.add("winner");
             done = true;
             return;
 
